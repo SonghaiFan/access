@@ -1,24 +1,29 @@
 <h1 align="center">ACCESS Explorer</h1>
 
-<p align="center"><b>Explore the causal event graph from the ACCESS benchmark.</b></p>
+<p align="center"><b>Next.js explorer for the ACCESS causal event graph benchmark, powered by Cytocausal.</b></p>
 
-<p align="center">探索来自 ACCESS 基准的日常事件因果图。</p>
+<p align="center">基于 Cytocausal 与 Next.js 构建的 ACCESS 因果事件图基准浏览器。</p>
 
 <p align="center">
-  <a href="https://access.songhai.site">Live app / 在线应用</a> ·
-  <a href="https://arxiv.org/abs/2502.08148">ACCESS paper / 论文</a> ·
-  <a href="https://github.com/SonghaiFan/cytocausal">Cytocausal</a>
+  <a href="https://access.songhai.site">Live / 在线访问</a> ·
+  <a href="https://github.com/SonghaiFan/access/issues">Issues</a> ·
+  <a href="https://github.com/SonghaiFan/cytocausal">Cytocausal</a> ·
+  <a href="https://arxiv.org/abs/2502.08148">Paper / 论文</a>
 </p>
 
-Explores the causal graph from the [ACCESS benchmark](https://arxiv.org/abs/2502.08148), which links abstract events in everyday life. Search nodes and sentences, trace what causes each node and what it leads to, compare two nodes, and isolate the network's feedback loops.
+Standalone Next.js application exploring the [ACCESS benchmark](https://arxiv.org/abs/2502.08148) causal event graph (725 abstract events, 1,494 causal links) using versioned `@cytocausal/*` release tarballs. Try the explorer directly at [access.songhai.site](https://access.songhai.site).
 
-探索来自 [ACCESS 基准](https://arxiv.org/abs/2502.08148) 的因果图，该基准将日常生活中的抽象事件联系起来。你可以搜索节点与句子，追溯每个节点的原因和结果，比较两个节点，并提取网络中的反馈回路。
+独立部署的 Next.js 应用，基于版本化 `@cytocausal/*` 发布包探索 [ACCESS 基准](https://arxiv.org/abs/2502.08148) 因果事件图（725 个抽象事件、1,494 条因果连线）。在线使用请访问 [access.songhai.site](https://access.songhai.site)。
 
-This independent application uses the versioned [Cytocausal library](https://github.com/SonghaiFan/cytocausal) as installed dependencies:
+## Quick Start / 本地运行
 
-这是一个独立应用，直接以版本化依赖的方式使用 [Cytocausal 库](https://github.com/SonghaiFan/cytocausal)：
+Prerequisites: Node.js `>=22.18` and npm. The `@cytocausal/*` dependencies are pinned to public GitHub Release tarballs (`v0.1.0-alpha.1`), so no local `cytocausal` checkout is needed.
 
-```sh
+前置环境：Node.js `>=22.18` 与 npm。`@cytocausal/*` 依赖直接固定指向公开的 GitHub Release tarball（`v0.1.0-alpha.1`），无需本地检出 `cytocausal` 仓库。
+
+```bash
+git clone https://github.com/SonghaiFan/access.git
+cd access
 npm ci
 npm run dev
 ```
@@ -27,47 +32,47 @@ Open `http://localhost:3101`.
 
 打开 `http://localhost:3101`。
 
-## Data / 数据
+Optional environment variables (no `.env` file required by default):
 
-`public/dataset.json` is the full graph, generated from the original Causal Explorer project with its node scores and feedback loops:
+可选环境变量（默认无需创建 `.env`）：
 
-`public/dataset.json` 是完整的图数据，由原 Causal Explorer 项目连同节点评分与反馈回路一起生成：
+- `NEXT_PUBLIC_DOCS_URL` — Overrides the default Cytocausal docs link (`https://cytocausal.songhai.site`).<br>`NEXT_PUBLIC_DOCS_URL`：覆盖默认的 Cytocausal 文档链接（`https://cytocausal.songhai.site`）。
+- `CYTOCAUSAL_EXPLORER` — Local path to the original Causal Explorer source when running `npm run import-data`.<br>`CYTOCAUSAL_EXPLORER`：运行 `npm run import-data` 重新生成数据时指定的原项目本地路径。
 
-```sh
-CYTOCAUSAL_EXPLORER=/path/to/causal_explorer npm run import-data
-```
+## Architecture & Structure / 技术栈与目录结构
 
-The data is built on GLUCOSE and limited to non-commercial use. See [DATA.md](DATA.md).
+**Tech Stack / 技术栈**: Next.js 16, React 19, TypeScript 5, Tailwind CSS 4, Cytoscape.js 3.31, `@cytocausal/{core,cytoscape,react}`, Playwright.
 
-数据基于 GLUCOSE 构建，仅限非商业用途。详见 [DATA.md](DATA.md)。
+| Path / 路径 | Description / 说明 |
+| --- | --- |
+| [`src/app/`](src/app/) | Next.js App Router entrypoints and layout<br>Next.js App Router 路由入口与页面布局 |
+| [`src/components/`](src/components/) | Explorer UI components composing `@cytocausal/react`<br>基于 `@cytocausal/react` 组装的浏览器界面组件 |
+| [`src/graph-style.ts`](src/graph-style.ts) | Cytoscape graph styling configuration for the ACCESS network<br>ACCESS 因果图的 Cytoscape 样式配置 |
+| [`public/dataset.json`](public/dataset.json) | Pre-generated ACCESS causal event graph dataset<br>预生成的 ACCESS 因果事件图数据集 |
+| [`scripts/import-data.ts`](scripts/import-data.ts) & [`e2e/`](e2e/) | Dataset import script and Playwright browser tests<br>数据导入脚本与 Playwright 端到端测试 |
 
-## Tests / 测试
+## Development & Testing / 开发与测试
 
-`npm run test:e2e` runs the browser tests against a production build, so run `npm run build` first. They need Chrome installed.
+| Command / 命令 | Purpose / 用途 |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server on `http://localhost:3101`<br>在 `http://localhost:3101` 启动开发服务器 |
+| `npm run typecheck` | Run TypeScript type check (`tsc --noEmit`)<br>运行 TypeScript 类型检查（`tsc --noEmit`） |
+| `npm run build` | Build production app (`next build`)<br>生成生产构建（`next build`） |
+| `npm run check` | Run `typecheck` and `build`<br>依次执行 `typecheck` 与 `build` |
+| `npm run test:e2e` | Run Playwright tests against production build (build first; requires Chrome)<br>基于生产构建运行 Playwright 测试（需先构建并安装 Chrome） |
+| `npm run import-data` | Regenerate `public/dataset.json` (requires `CYTOCAUSAL_EXPLORER`)<br>重新生成 `public/dataset.json`（需设置 `CYTOCAUSAL_EXPLORER`） |
 
-`npm run test:e2e` 会基于生产构建运行浏览器测试，因此请先执行 `npm run build`。测试需要本机安装 Chrome。
+## Contributing / 参与贡献
 
-## Library dependency / 依赖库
+1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 切出新分支。
+2. Run `npm run check` (and `npm run test:e2e` with Chrome installed) to verify changes locally.<br>本地运行 `npm run check`（如有 Chrome，再运行 `npm run test:e2e`）完成校验。
+3. Open a pull request describing the change and test results.<br>提交 Pull Request，说明改动内容与测试结果。
 
-The three `@cytocausal/*` packages are pinned to the public Cytocausal `v0.1.0-alpha.1` GitHub Release tarballs. The lockfile records their integrity and overrides keep transitive Cytocausal dependencies on the same release. No sibling checkout, workspace link, or copied library source is needed. These packages are not yet published on npm.
+## License / 许可证
 
-三个 `@cytocausal/*` 包均固定指向公开的 Cytocausal `v0.1.0-alpha.1` GitHub Release tarball。lockfile 记录了它们的完整性校验，overrides 确保传递依赖也保持在同一版本，不需要同级目录检出、workspace 链接或复制库源码。这些包尚未发布到 npm。
+Code and documentation are licensed under [MIT](LICENSE). The dataset in `public/dataset.json` is built on GLUCOSE and limited to non-commercial use; see [`DATA.md`](DATA.md).
 
-## Deployment / 部署
-
-Production: https://access.songhai.site
-
-线上地址：https://access.songhai.site
-
-Vercel builds this repository from its root with Node 22, `npm ci`, and `npm run build`. The documentation link defaults to https://cytocausal.songhai.site; `NEXT_PUBLIC_DOCS_URL` can override it.
-
-Vercel 在仓库根目录使用 Node 22、`npm ci` 和 `npm run build` 进行构建。文档链接默认指向 https://cytocausal.songhai.site，可通过 `NEXT_PUBLIC_DOCS_URL` 覆盖。
-
-## History / 历史
-
-Extracted with `git subtree split` from `SonghaiFan/cytocausal` at `e3c8c8fbef81a8a3c40dff539c02c8cccef9abf4`, preserving this application's commit history, data and browser tests.
-
-通过 `git subtree split` 从 `SonghaiFan/cytocausal` 的 `e3c8c8fbef81a8a3c40dff539c02c8cccef9abf4` 提交中拆分而来，保留了该应用的提交历史、数据与浏览器测试。
+代码与文档采用 [MIT](LICENSE) 许可证。`public/dataset.json` 中的数据基于 GLUCOSE 构建，仅限非商业用途，详见 [`DATA.md`](DATA.md)。
 
 ---
 
