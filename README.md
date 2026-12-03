@@ -11,15 +11,15 @@
   <a href="https://arxiv.org/abs/2502.08148">Paper / 论文</a>
 </p>
 
-Standalone Next.js application exploring the [ACCESS benchmark](https://arxiv.org/abs/2502.08148) causal event graph (725 abstract events, 1,494 causal links) using versioned `@cytocausal/*` release tarballs. Try the explorer directly at [access.songhai.site](https://access.songhai.site).
+Standalone Next.js application exploring the [ACCESS benchmark](https://arxiv.org/abs/2502.08148) causal event graph (725 abstract events, 1,494 causal links) using versioned `@cytocausal/*` npm packages. Try the explorer directly at [access.songhai.site](https://access.songhai.site).
 
 独立部署的 Next.js 应用，基于版本化 `@cytocausal/*` 发布包探索 [ACCESS 基准](https://arxiv.org/abs/2502.08148) 因果事件图（725 个抽象事件、1,494 条因果连线）。在线使用请访问 [access.songhai.site](https://access.songhai.site)。
 
 ## Quick Start / 本地运行
 
-Prerequisites: Node.js `>=22.18` and npm. The `@cytocausal/*` dependencies are pinned to public GitHub Release tarballs (`v0.1.0-alpha.1`), so no local `cytocausal` checkout is needed.
+Prerequisites: Node.js `>=22.18` and npm. The `@cytocausal/*` dependencies are pinned to version `0.1.0-alpha.1` on npm, so no local `cytocausal` checkout is needed.
 
-前置环境：Node.js `>=22.18` 与 npm。`@cytocausal/*` 依赖直接固定指向公开的 GitHub Release tarball（`v0.1.0-alpha.1`），无需本地检出 `cytocausal` 仓库。
+前置环境：Node.js `>=22.18` 与 npm。`@cytocausal/*` 依赖固定使用 npm 上的 `0.1.0-alpha.1` 版本，无需本地检出 `cytocausal` 仓库。
 
 ```bash
 git clone https://github.com/SonghaiFan/access.git
