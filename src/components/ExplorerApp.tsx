@@ -91,6 +91,9 @@ function Explorer({ zoom, onZoomChange }: { zoom: ZoomMode; onZoomChange: (mode:
     [loopsOnly],
   );
   const visibleNodes = useMemo(() => nodes.filter(inScope), [nodes, inScope]);
+  const centralEvents = useMemo(() => [...visibleNodes]
+    .sort((a, b) => Number(b.metadata?.score) - Number(a.metadata?.score))
+    .slice(0, 5), [visibleNodes]);
   const visibleEdges = useMemo(() => {
     const ids = new Set(visibleNodes.map(({ id }) => id));
     return edges.filter(({ source, target }) => ids.has(source) && ids.has(target));
@@ -170,6 +173,19 @@ function Explorer({ zoom, onZoomChange }: { zoom: ZoomMode; onZoomChange: (mode:
         </SidebarHeader>
 
         <NodeSearch nodes={visibleNodes} />
+        <details className="cc-panel cc-disclosure">
+          <summary>Explore central events</summary>
+          <p className="cc-muted">Five visible events with the highest directed betweenness in the full benchmark. Select one to examine its source descriptions.</p>
+          <ol className="list-decimal pl-5">
+            {centralEvents.map((node) => (
+              <li key={node.id}>
+                <button type="button" className="cc-link text-left" onClick={() => graph.focus(node.id)}>
+                  {node.label}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </details>
         <CyclePanel />
         <SelectionPanel />
 

@@ -774,3 +774,15 @@ test("a worker failure stops loading and Retry restores a usable graph", async (
   await expect(page.getByLabel(/^Causal graph/)).toHaveAttribute("aria-busy", "false");
   expect(await withCy(page, "return cy.nodes().length;")).toBe(nodes.length);
 });
+
+test("opens ranked events and keeps the ranking within the cyclic filter", async ({ page }) => {
+  await ready(page);
+  const panel = page.locator("details").filter({ has: page.getByText("Explore central events", { exact: true }) });
+  await panel.locator("summary").click();
+  const choices = panel.getByRole("button");
+  await expect(choices).toHaveText(byScore.slice(0, 5).map((node) => node.label));
+  await choices.first().click();
+  await expect(panels(page).first()).toContainText(first.label);
+  await page.getByLabel("Show only cyclic events").check();
+  await expect(choices).toHaveText(byScore.filter((node) => node.metadata.inFeedbackLoop).slice(0, 5).map((node) => node.label));
+});
